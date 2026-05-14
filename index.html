@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TraderMind Platform</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #050816;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* Animated Background */
+    .background {
+      position: fixed;
+      width: 100%;
+      height: 100vh;
+      top: 0;
+      left: 0;
+      background: linear-gradient(-45deg, #0f172a, #020617, #111827, #0c4a6e);
+      background-size: 400% 400%;
+      animation: gradient 12s ease infinite;
+      z-index: -2;
+    }
+
+    @keyframes gradient {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* Floating circles */
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(0,255,255,0.08);
+      animation: float 10s linear infinite;
+    }
+
+    .circle:nth-child(1) {
+      width: 150px;
+      height: 150px;
+      top: 10%;
+      left: 10%;
+    }
+
+    .circle:nth-child(2) {
+      width: 250px;
+      height: 250px;
+      bottom: 10%;
+      right: 10%;
+      animation-duration: 16s;
+    }
+
+    .circle:nth-child(3) {
+      width: 120px;
+      height: 120px;
+      top: 60%;
+      left: 50%;
+      animation-duration: 13s;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-30px);
+      }
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    /* Navbar */
+    nav {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 60px;
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(18px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(0,255,255,0.2);
+      box-shadow: 0 0 25px rgba(0,255,255,0.08);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .logo-glow {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: cyan;
+      box-shadow: 0 0 20px cyan;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.4);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    nav h1 {
+      color: white;
+      font-size: 32px;
+      letter-spacing: 2px;
+      font-weight: bold;
+      background: linear-gradient(to right, cyan, white);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 15px;
+      padding: 10px 18px;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    nav ul li a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to right, transparent, rgba(0,255,255,0.3), transparent);
+      transition: 0.6s;
+    }
+
+    nav ul li a:hover::before {
+      left: 100%;
+    }
+
+    nav ul li a:hover {
+      color: cyan;
+      transform: translateY(-3px);
+      box-shadow: 0 0 15px rgba(0,255,255,0.4);
+      border-color: cyan;
+    }
+
+    /* Hero */
+    .hero {
+      height: 90vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero h2 {
+      font-size: 70px;
+      max-width: 900px;
+      line-height: 1.2;
+      background: linear-gradient(to right, cyan, white);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: fadeIn 2s ease;
+    }
+
+    .hero p {
+      margin-top: 20px;
+      max-width: 700px;
+      font-size: 20px;
+      color: #cbd5e1;
+    }
+
+    .hero button {
+      margin-top: 30px;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 30px;
+      background: cyan;
+      color: black;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .hero button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px cyan;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Sections */
+    section {
+      padding: 80px 10%;
+    }
+
+    .section-title {
+      font-size: 40px;
+      margin-bottom: 40px;
+      color: cyan;
+      text-align: center;
+    }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 30px;
+      transition: 0.4s;
+      backdrop-filter: blur(10px);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 20px rgba(0,255,255,0.4);
+    }
+
+    .card h3 {
+      margin-bottom: 15px;
+      color: cyan;
+      font-size: 25px;
+    }
+
+    .card p {
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+
+    /* Table */
+    .table-container {
+      overflow-x: auto;
+      margin-top: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    table th {
+      background: cyan;
+      color: black;
+      padding: 18px;
+      font-size: 18px;
+    }
+
+    table td {
+      padding: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+    }
+
+    table tr:hover {
+      background: rgba(0,255,255,0.08);
+    }
+
+    /* Quotes */
+    .quotes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .quote-box {
+      padding: 30px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+      border-left: 5px solid cyan;
+      font-style: italic;
+      line-height: 1.8;
+    }
+
+    .quote-box h4 {
+      margin-top: 20px;
+      color: cyan;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px;
+      color: #94a3b8;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 50px;
+    }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+      }
+
+      .hero h2 {
+        font-size: 45px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="background"></div>
+
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo-area">
+      <div class="logo-glow"></div>
+      <h1>TraderMind&$$Joh</h1>
+    </div>
+
+    <ul>
+      <li><a href="#calculator">Calculator</a></li>
+     <li><a href="tradingplan.html">Challenges</a></li>
+      <li><a href="study.html">Study Plans</a></li>
+      <li><a href="#quotes">Motivation</a></li>
+      <li><a href="#religion">Faith</a></li>
+      <li><a href="#social">Social</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h2>Build Your Trading Future With Discipline & Strategy</h2>
+
+    <p>
+      Create your edge. Track your growth. Learn trading professionally.
+      Build consistency through compounding, backtesting, and smart execution.
+    </p>
+
+    <button>Start Your Journey</button>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="calculator">
+    <h2 class="section-title">Trading Tools</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Compounding Calculator</h3>
+        <p>
+          Calculate how small trading gains can grow your account over time.
+          Plan your 20 USD to 2000 USD journey.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Flipping Challenge</h3>
+        <p>
+          Create personal account flipping challenges and monitor progress.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Risk Manager</h3>
+        <p>
+          Control lot size, stop loss, and risk percentage like a professional trader.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STUDY PLAN -->
+  <section id="plans">
+    <h2 class="section-title">30 Day Trading Plan</h2>
+
+    <div class="table-container">
+      <table>
+        <tr>
+          <th>Week</th>
+          <th>Focus</th>
+          <th>Main Goal</th>
+        </tr>
+
+        <tr>
+          <td>Week 1</td>
+          <td>Market Structure & Liquidity</td>
+          <td>Understand Charts</td>
+        </tr>
+
+        <tr>
+          <td>Week 2</td>
+          <td>Chart Reading & Practice</td>
+          <td>Build Experience</td>
+        </tr>
+
+        <tr>
+          <td>Week 3</td>
+          <td>Backtesting Strategy</td>
+          <td>Improve Accuracy</td>
+        </tr>
+
+        <tr>
+          <td>Week 4</td>
+          <td>Execution & Discipline</td>
+          <td>Become Consistent</td>
+        </tr>
+
+      </table>
+    </div>
+  </section>
+
+  <!-- MOTIVATION -->
+  <section id="quotes">
+    <h2 class="section-title">Trader Motivation</h2>
+
+    <div class="quotes">
+
+      <div class="quote-box">
+        “The goal of a successful trader is to make the best trades. Money is secondary.”
+        <h4>— Alexander Elder</h4>
+      </div>
+
+      <div class="quote-box">
+        “Risk comes from not knowing what you're doing.”
+        <h4>— Warren Buffett</h4>
+      </div>
+
+      <div class="quote-box">
+        “Amateurs think about how much money they can make. Professionals think about how much money they could lose.”
+        <h4>— Jack Schwager</h4>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RELIGION / FAITH -->
+  <section id="religion">
+    <h2 class="section-title">Faith & Discipline</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Patience</h3>
+        <p>
+          Great traders understand that patience is power.
+          Discipline and self-control help protect both mind and capital.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Purpose</h3>
+        <p>
+          Build your future with honesty, consistency, and responsibility.
+          Let your work create value and freedom.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Inner Strength</h3>
+        <p>
+          Trading is not only charts.
+          It is emotional control, faith in your process, and long-term thinking.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SOCIAL -->
+  <section id="social">
+    <h2 class="section-title">Connect With The Community</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>YouTube</h3>
+        <p>Watch trading breakdowns, lessons, and live chart analysis.</p>
+      </div>
+
+      <div class="card">
+        <h3>Telegram</h3>
+        <p>Join the trading community and share ideas with other traders.</p>
+      </div>
+
+      <div class="card">
+        <h3>Discord</h3>
+        <p>Build a private trading network and future premium mentorship area.</p>
+      </div>
+
+      <div class="card">
+        <h3>Instagram</h3>
+        <p>Post motivational content, wins, charts, and daily progress.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="section-title">About The Platform</h2>
+
+    <div class="card">
+      <p>
+        TraderMind is a future trading education platform focused on discipline,
+        smart execution, psychology, and growth.
+        
+        The platform is designed to help traders learn step-by-step,
+        practice professionally, and build consistency over time.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 TraderMind Platform | Built For Future Traders
+  </footer>
+
+</body>
+</html>

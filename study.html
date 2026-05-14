@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forex Study Guide</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#020617;
+      color:white;
+      overflow-x:hidden;
+      min-height:100vh;
+      padding:50px 8%;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      width:100%;
+      height:100%;
+      top:0;
+      left:0;
+      background:linear-gradient(-45deg,#020617,#0f172a,#082f49,#111827);
+      background-size:400% 400%;
+      animation:bgMove 15s ease infinite;
+      z-index:-2;
+    }
+
+    @keyframes bgMove{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    .glow1,.glow2,.glow3{
+      position:fixed;
+      border-radius:50%;
+      filter:blur(80px);
+      opacity:0.3;
+      z-index:-1;
+    }
+
+    .glow1{
+      width:300px;
+      height:300px;
+      background:cyan;
+      top:5%;
+      left:5%;
+    }
+
+    .glow2{
+      width:250px;
+      height:250px;
+      background:#38bdf8;
+      bottom:10%;
+      right:10%;
+    }
+
+    .glow3{
+      width:200px;
+      height:200px;
+      background:#0ea5e9;
+      top:50%;
+      left:50%;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:auto;
+    }
+
+    .hero{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .hero h1{
+      font-size:65px;
+      margin-bottom:20px;
+      background:linear-gradient(to right, cyan, white);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero p{
+      color:#cbd5e1;
+      font-size:22px;
+      line-height:1.8;
+    }
+
+    .rule-box{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(15px);
+      border-radius:24px;
+      margin-bottom:25px;
+      overflow:hidden;
+      transition:0.4s;
+      box-shadow:0 0 20px rgba(0,255,255,0.05);
+    }
+
+    .rule-box:hover{
+      box-shadow:0 0 30px rgba(0,255,255,0.2);
+      transform:translateY(-4px);
+    }
+
+    .rule-btn{
+      width:100%;
+      background:none;
+      border:none;
+      color:white;
+      padding:28px;
+      text-align:left;
+      font-size:24px;
+      cursor:pointer;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .rule-btn span{
+      color:cyan;
+      font-size:30px;
+    }
+
+    .rule-content{
+      display:none;
+      padding:0 30px 30px;
+      color:#cbd5e1;
+      line-height:2;
+      font-size:18px;
+    }
+
+    .rule-content h3{
+      color:cyan;
+      margin:20px 0 10px;
+    }
+
+    .rule-content ul{
+      margin-left:20px;
+    }
+
+    .quote{
+      margin-top:60px;
+      text-align:center;
+      padding:40px;
+      border-radius:30px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      font-size:28px;
+      font-style:italic;
+      line-height:1.8;
+    }
+
+    .quote strong{
+      display:block;
+      margin-top:20px;
+      color:cyan;
+    }
+
+    @media(max-width:768px){
+      .hero h1{
+        font-size:42px;
+      }
+
+      .rule-btn{
+        font-size:18px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="glow1"></div>
+  <div class="glow2"></div>
+  <div class="glow3"></div>
+
+  <div class="container">
+
+    <div class="hero">
+      <h1>FOREX RULES</h1>
+      <p>
+        Complete Premium Trading Guide For Discipline, Structure,
+        Risk Management, and Consistency.
+      </p>
+    </div>
+
+    <div class="rule-box">
+      <button class="rule-btn">
+        1. Market Structure First
+        <span>+</span>
+      </button>
+
+      <div class="rule-content">
+        <h3>Purpose</h3>
+        <p>
+          Understand whether the market is bullish, bearish, or ranging.
+        </p>
+
+        <h3>Materials To Study</h3>
+        <ul>
+          <li>Higher Highs & Higher Lows</li>
+          <li>Lower Highs & Lower Lows</li>
+          <li>Trend Identification</li>
+          <li>Directional Bias</li>
+        </ul>
+
+        <h3>Main Rule</h3>
+        <p>Never trade against the trend.</p>
+      </div>
+    </div>
+
+    <div class="rule-box">
+      <button class="rule-btn">
+        2. Key Levels Rule
+        <span>+</span>
+      </button>
+
+      <div class="rule-content">
+        <h3>Purpose</h3>
+        <p>
+          Learn important zones where price reacts strongly.
+        </p>
+
+        <h3>Materials To Study</h3>
+        <ul>
+          <li>Support & Resistance</li>
+          <li>Supply & Demand</li>
+          <li>Liquidity Zones</li>
+          <li>Order Blocks</li>
+        </ul>
+
+        <h3>Main Rule</h3>
+        <p>Trade from important zones only.</p>
+      </div>
+    </div>
+
+    <div class="rule-box">
+      <button class="rule-btn">
+        3. Timeframe Rule
+        <span>+</span>
+      </button>
+
+      <div class="rule-content">
+        <h3>Purpose</h3>
+        <p>
+          Use higher timeframe for direction and lower timeframe for entries.
+        </p>
+
+        <h3>Materials To Study</h3>
+        <ul>
+          <li>4H Market Bias</li>
+          <li>1H Confirmation</li>
+          <li>15M Entries</li>
+          <li>Multi Timeframe Analysis</li>
+        </ul>
+
+        <h3>Main Rule</h3>
+        <p>Higher timeframe controls the direction.</p>
+      </div>
+    </div>
+
+    <div class="rule-box">
+      <button class="rule-btn">
+        4. Confirmation Rule
+        <span>+</span>
+      </button>
+
+      <div class="rule-content">
+        <h3>Purpose</h3>
+        <p>
+          Avoid entering blindly. Wait for confirmation.
+        </p>
+
+        <h3>Materials To Study</h3>
+        <ul>
+          <li>CHoCH</li>
+          <li>Break Of Structure</li>
+          <li>Rejection Candles</li>
+          <li>Entry Confirmation</li>
+        </ul>
+
+        <h3>Main Rule</h3>
+        <p>No confirmation = No trade.</p>
+      </div>
+    </div>
+
+    <div class="rule-box">
+      <button class="rule-btn">
+        5. Risk Management Rule
+        <span>+</span>
+      </button>
+
+      <div class="rule-content">
+        <h3>Purpose</h3>
+        <p>
+          Protect your capital before thinking about profits.
+        </p>
+
+        <h3>Materials To Study</h3>
+        <ul>
+          <li>Risk 1–2%</li>
+          <li>Risk Reward Ratio</li>
+          <li>Stop Loss Placement</li>
+          <li>Position Sizing</li>
+        </ul>
+
+        <h3>Main Rule</h3>
+        <p>Protect your money first.</p>
+      </div>
+    </div>
+
+    <div class="rule-box">
+      <button class="rule-btn">
+        6. Psychology Rule
+        <span>+</span>
+      </button>
+
+      <div class="rule-content">
+        <h3>Purpose</h3>
+        <p>
+          Master emotions and build discipline.
+        </p>
+
+        <h3>Materials To Study</h3>
+        <ul>
+          <li>Patience</li>
+          <li>Discipline</li>
+          <li>Emotional Control</li>
+          <li>Consistency</li>
+        </ul>
+
+        <h3>Main Rule</h3>
+        <p>If the setup is not clean, stay out.</p>
+      </div>
+    </div>
+
+    <div class="quote">
+      “Amateurs think about how much money they can make.
+      Professionals think about how much money they could lose.”
+
+      <strong>— Jack Schwager</strong>
+    </div>
+
+  </div>
+
+  <script>
+
+    const buttons = document.querySelectorAll('.rule-btn');
+
+    buttons.forEach(button => {
+
+      button.addEventListener('click', () => {
+
+        const content = button.nextElementSibling;
+
+        if(content.style.display === 'block'){
+          content.style.display = 'none';
+          button.querySelector('span').innerText = '+';
+        }
+        else{
+          content.style.display = 'block';
+          button.querySelector('span').innerText = '-';
+        }
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
